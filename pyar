@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit
+
+# 在 Git Bash 中，uv 是 Windows 程序，需要 Windows 风格的项目路径。
+if [ -n "${MSYSTEM-}" ] && command -v cygpath >/dev/null 2>&1; then
+    SCRIPT_DIR=$(cygpath -m -- "$SCRIPT_DIR") || exit
+fi
+
+exec uv run --project "$SCRIPT_DIR" python "$@"

@@ -1,0 +1,2 @@
+pyar text eol=lf
+pyar.cmd text eol=crlf
